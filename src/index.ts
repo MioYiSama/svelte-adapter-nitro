@@ -76,7 +76,7 @@ export default function adapter(options?: AdapterOptions): Adapter {
       const nitro = await createNitro(
         defu(nitroConfig, {
           framework: { name: "svelte-kit", version: "3" },
-          baseURL: builder.config.paths.base,
+          baseURL: builder.config.paths.base || "/",
           serverEntry: path.join(serverDir, "index.js"),
           routeRules,
           publicAssets: [
